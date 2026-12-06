@@ -1,0 +1,2101 @@
+
+
+================================================================================
+ARCHIVO: package.json
+================================================================================
+
+{
+  "name": "bstiv",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "eslint": "^10.10.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.6",
+    "globals": "^17.12.0",
+    "vite": "^8.3.0"
+  }
+}
+
+
+================================================================================
+ARCHIVO: index.html
+================================================================================
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="BSTIV SOFTWARE: desarrollo de páginas web, catálogos digitales y soluciones digitales para negocios."
+    />
+    <meta name="theme-color" content="#07111c" />
+    <title>BSTIV SOFTWARE | Desarrollo de soluciones digitales</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+
+================================================================================
+ARCHIVO: src/main.jsx
+================================================================================
+
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+
+
+================================================================================
+ARCHIVO: src/index.css
+================================================================================
+
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #f4f7fb;
+  background: #07111c;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --bg: #07111c;
+  --surface: #0d1b2a;
+  --surface-light: #122438;
+  --text: #f4f7fb;
+  --text-muted: #a5b2c3;
+  --green: #0fa78a;
+  --violet: #8d5cf6;
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: 'DM Sans', sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Space Grotesk', sans-serif;
+  margin-top: 0;
+}
+
+p {
+  line-height: 1.7;
+}
+
+button,
+input,
+textarea,
+select {
+  font-size: inherit;
+}
+
+::selection {
+  color: #ffffff;
+  background: rgba(15, 167, 138, 0.45);
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+================================================================================
+ARCHIVO: src/App.jsx
+================================================================================
+
+
+import "./App.css";
+import lumiereImage from "./assets/lumiere.png";
+import tejidosAnsadiImage from "./assets/tejidos-ansadi.png";
+
+const whatsappNumber = "573224413532";
+
+function openWhatsApp(message) {
+  const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+const services = [
+  {
+    number: "01",
+    code: "WEB DEVELOPMENT",
+    title: "Páginas web",
+    description:
+      "Experiencias digitales modernas para presentar tu negocio, conectar con tus clientes y construir una presencia profesional.",
+    price: "Desde $149.900",
+    message: "Hola BSTIV SOFTWARE, quiero cotizar una página web para mi negocio.",
+  },
+  {
+    number: "02",
+    code: "DIGITAL COMMERCE",
+    title: "Catálogos digitales",
+    description:
+      "Organizamos tus productos en una experiencia visual que facilita la consulta y el contacto directo con tus clientes.",
+    price: "Desde $79.900",
+    message: "Hola BSTIV SOFTWARE, quiero cotizar un catálogo digital.",
+  },
+  {
+    number: "03",
+    code: "BUSINESS TOOLS",
+    title: "Excel para negocios",
+    description:
+      "Herramientas para organizar inventarios, ventas, clientes, gastos y procesos cotidianos de tu negocio.",
+    price: "Desde $79.900",
+    message: "Hola BSTIV SOFTWARE, quiero una herramienta de Excel para mi negocio.",
+  },
+];
+
+const solutions = [
+  {
+    number: "01",
+    title: "Quiero mostrar mis productos",
+    description:
+      "Un catálogo digital organizado para que tus clientes conozcan tus productos y puedan contactarte.",
+    action: "Quiero un catálogo",
+    message: "Hola BSTIV SOFTWARE, quiero mostrar mis productos mediante un catálogo digital.",
+  },
+  {
+    number: "02",
+    title: "Quiero una página profesional",
+    description:
+      "Una página web para presentar tu negocio, comunicar lo que haces y generar confianza.",
+    action: "Quiero una página",
+    message: "Hola BSTIV SOFTWARE, quiero una página web profesional.",
+  },
+  {
+    number: "03",
+    title: "Quiero organizar mi negocio",
+    description:
+      "Herramientas digitales para controlar información, inventario, ventas y procesos.",
+    action: "Quiero organizarlo",
+    message: "Hola BSTIV SOFTWARE, quiero organizar mejor mi negocio.",
+  },
+];
+
+const processSteps = [
+  ["01", "Conocemos", "Escuchamos tu idea y entendemos las necesidades de tu negocio."],
+  ["02", "Planeamos", "Definimos el alcance, las funcionalidades y la dirección visual."],
+  ["03", "Desarrollamos", "Construimos la solución y compartimos los avances del proyecto."],
+  ["04", "Entregamos", "Ponemos tu proyecto en marcha y te acompañamos en su entrega."],
+];
+
+function SectionHeading({ eyebrow, title, description }) {
+  return (
+    <div className="section-heading">
+      <span className="eyebrow">{eyebrow}</span>
+      <h2>{title}</h2>
+      {description && <p>{description}</p>}
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div className="app" id="inicio">
+      <div className="ambient ambient-green" />
+      <div className="ambient ambient-violet" />
+
+      <header className="navbar">
+        <div className="navbar-inner">
+          <a href="#inicio" className="brand" aria-label="BSTIV SOFTWARE, inicio">
+            <img src="/bstiv-logo.jpeg" alt="" className="brand-logo" />
+            <span className="brand-name">
+              BSTIV<span>SOFTWARE</span>
+            </span>
+          </a>
+
+          <nav className="nav-links" aria-label="Navegación principal">
+            <a href="#servicios">Servicios</a>
+            <a href="#portafolio">Proyectos</a>
+            <a href="#proceso">Proceso</a>
+            <a href="#contacto">Contacto</a>
+          </nav>
+
+          <button
+            className="nav-cta"
+            onClick={() =>
+              openWhatsApp("Hola BSTIV SOFTWARE, quiero cotizar una solución digital.")
+            }
+          >
+            Hablemos <span>↗</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="hero-grid-lines" />
+
+          <div className="hero-inner">
+            <div className="hero-copy">
+              <div className="hero-kicker">
+                <span className="status-dot" />
+                INNOVATION · TECHNOLOGY · DEVELOPMENT
+              </div>
+
+              <h1>
+                WE BUILD
+                <br />
+                THE DIGITAL
+                <br />
+                <span>FUTURE.</span>
+              </h1>
+
+              <p className="hero-description">
+                Transformamos ideas en soluciones digitales que llevan los
+                negocios más allá. Diseñamos, desarrollamos y construimos
+                experiencias que generan nuevas posibilidades.
+              </p>
+
+              <div className="hero-actions">
+                <button
+                  className="button-primary"
+                  onClick={() =>
+                    openWhatsApp(
+                      "Hola BSTIV SOFTWARE, tengo una idea y quiero convertirla en una solución digital."
+                    )
+                  }
+                >
+                  Hablemos de tu proyecto <span>↗</span>
+                </button>
+
+                <a href="#portafolio" className="button-secondary">
+                  Explorar proyectos <span>↓</span>
+                </a>
+              </div>
+
+              <div className="hero-footnote">
+                <span>01 / 04</span>
+                <span>BEYOND DIGITAL</span>
+              </div>
+            </div>
+
+            <div className="hero-art" aria-label="Identidad visual de BSTIV SOFTWARE">
+              <div className="hero-orbit orbit-one" />
+              <div className="hero-orbit orbit-two" />
+              <div className="hero-orbit orbit-three" />
+
+              <div className="hero-glow" />
+
+              <div className="wolf-frame">
+                <img
+                  src="/bstiv-logo.jpeg"
+                  alt="Símbolo del lobo de BSTIV SOFTWARE"
+                  className="hero-wolf"
+                />
+              </div>
+
+              <div className="art-label art-label-top">
+                <span>BSTIV / CORE</span>
+                <span>01—2026</span>
+              </div>
+
+              <div className="art-label art-label-bottom">
+                <span className="art-line" />
+                <span>THE DIGITAL WOLF</span>
+              </div>
+
+              <div className="floating-index index-left">
+                <span>01</span>
+                DIGITAL
+              </div>
+
+              <div className="floating-index index-right">
+                <span>∞</span>
+                POSSIBILITIES
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-bottom">
+            <span>SCROLL TO DISCOVER</span>
+            <span className="scroll-line" />
+            <span>BOGOTÁ · COLOMBIA</span>
+          </div>
+        </section>
+
+        <section className="manifesto section-shell">
+          <div className="manifesto-index">[ OUR MINDSET ]</div>
+          <div className="manifesto-content">
+            <p>
+              La tecnología no debería ser una barrera.
+              <span>
+                {" "}Debería ser el impulso que convierte una idea en algo extraordinario.
+              </span>
+            </p>
+            <div className="manifesto-signature">BSTIV SOFTWARE — BEYOND DIGITAL.</div>
+          </div>
+        </section>
+
+        <section className="section-shell services-section" id="servicios">
+          <SectionHeading
+            eyebrow="01 / WHAT WE DO"
+            title="Tecnología con propósito."
+            description="Creamos soluciones digitales pensadas para resolver necesidades reales y abrir nuevas oportunidades para los negocios."
+          />
+
+          <div className="service-grid">
+            {services.map((service) => (
+              <article className="service-card" key={service.number}>
+                <div className="card-topline">
+                  <span>{service.number} / 03</span>
+                  <span className="card-arrow">↗</span>
+                </div>
+                <span className="card-code">{service.code}</span>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+                <div className="service-card-bottom">
+                  <strong>{service.price}</strong>
+                  <button onClick={() => openWhatsApp(service.message)}>
+                    Explorar servicio <span>↗</span>
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="solutions-section section-shell">
+          <div className="solutions-heading">
+            <span className="eyebrow">02 / YOUR NEXT MOVE</span>
+            <h2>
+              ¿Qué quieres
+              <br />
+              <span>hacer posible?</span>
+            </h2>
+          </div>
+
+          <div className="solution-list">
+            {solutions.map((solution) => (
+              <article className="solution-row" key={solution.number}>
+                <span className="solution-number">{solution.number}</span>
+                <div className="solution-copy">
+                  <h3>{solution.title}</h3>
+                  <p>{solution.description}</p>
+                </div>
+                <button onClick={() => openWhatsApp(solution.message)}>
+                  {solution.action} <span>↗</span>
+                </button>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="portfolio-section section-shell" id="portafolio">
+          <SectionHeading
+            eyebrow="03 / SELECTED WORK"
+            title="Ideas que toman forma."
+            description="Una muestra de proyectos que hemos construido para explorar distintas experiencias y necesidades digitales."
+          />
+
+          <div className="portfolio-grid">
+            <article className="portfolio-card">
+              <a
+                className="portfolio-image lumiere-image"
+                href="https://lumiere-joyeria.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visitar proyecto LUMIÈRE"
+              >
+                <img src={lumiereImage} alt="Vista previa del proyecto LUMIÈRE" />
+                <span className="portfolio-view">VER PROYECTO ↗</span>
+              </a>
+              <div className="portfolio-details">
+                <div>
+                  <span className="portfolio-category">E-COMMERCE / WEB DESIGN</span>
+                  <h3>LUMIÈRE</h3>
+                </div>
+                <span className="portfolio-year">2026</span>
+              </div>
+              <p>
+                Demo de una tienda web de joyería con diseño elegante,
+                navegación por categorías y carrito.
+              </p>
+              <button
+                className="text-link"
+                onClick={() =>
+                  openWhatsApp(
+                    "Hola BSTIV SOFTWARE, vi el proyecto LUMIÈRE y quiero algo similar para mi negocio."
+                  )
+                }
+              >
+                Quiero un proyecto similar ↗
+              </button>
+            </article>
+
+            <article className="portfolio-card">
+              <a
+                className="portfolio-image tejidos-image"
+                href="https://tejidos-ansadi.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visitar proyecto Tejidos Ansadi"
+              >
+                <img
+                  src={tejidosAnsadiImage}
+                  alt="Vista previa del proyecto Tejidos Ansadi"
+                />
+                <span className="portfolio-view">VER PROYECTO ↗</span>
+              </a>
+              <div className="portfolio-details">
+                <div>
+                  <span className="portfolio-category">CORPORATE / WEB DESIGN</span>
+                  <h3>Tejidos Ansadi</h3>
+                </div>
+                <span className="portfolio-year">2026</span>
+              </div>
+              <p>
+                Sitio empresarial para presentar productos, opciones de
+                personalización y solicitudes de cotización.
+              </p>
+              <button
+                className="text-link"
+                onClick={() =>
+                  openWhatsApp(
+                    "Hola BSTIV SOFTWARE, vi el proyecto de Tejidos Ansadi y quiero algo similar para mi negocio."
+                  )
+                }
+              >
+                Quiero un proyecto similar ↗
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <section className="pricing-section section-shell" id="precios">
+          <SectionHeading
+            eyebrow="04 / START YOUR PROJECT"
+            title="El siguiente paso comienza aquí."
+            description="Opciones iniciales para dar vida a tu proyecto. Cada solución puede ajustarse a las necesidades de tu negocio."
+          />
+
+          <div className="pricing-grid">
+            <article className="pricing-card">
+              <span className="pricing-label">01 / ESSENTIAL</span>
+              <h3>Catálogo digital</h3>
+              <div className="pricing-value">$79.900</div>
+              <p>Una forma organizada de mostrar tus productos y conectar con tus clientes.</p>
+              <ul>
+                <li>Diseño adaptable</li>
+                <li>Productos organizados</li>
+                <li>Botón de WhatsApp</li>
+                <li>Enlace para compartir</li>
+              </ul>
+              <button onClick={() => openWhatsApp("Hola BSTIV SOFTWARE, quiero cotizar el catálogo digital de $79.900.")}>
+                Elegir solución ↗
+              </button>
+            </article>
+
+            <article className="pricing-card pricing-highlight">
+              <span className="pricing-label">02 / PROFESSIONAL · MÁS SOLICITADO</span>
+              <h3>Página web</h3>
+              <div className="pricing-value">$149.900</div>
+              <p>Una presencia digital profesional para presentar tu negocio.</p>
+              <ul>
+                <li>Diseño profesional</li>
+                <li>Adaptable a celular</li>
+                <li>Sección de servicios</li>
+                <li>Botón de WhatsApp</li>
+                <li>Publicación online</li>
+              </ul>
+              <button onClick={() => openWhatsApp("Hola BSTIV SOFTWARE, quiero cotizar la página web de $149.900.")}>
+                Elegir solución ↗
+              </button>
+            </article>
+
+            <article className="pricing-card">
+              <span className="pricing-label">03 / CUSTOM</span>
+              <h3>Web personalizada</h3>
+              <div className="pricing-value">Desde $249.900</div>
+              <p>Una experiencia adaptada a los objetivos y características de tu proyecto.</p>
+              <ul>
+                <li>Diseño personalizado</li>
+                <li>Secciones especiales</li>
+                <li>Integraciones</li>
+                <li>Contacto por WhatsApp</li>
+                <li>Publicación online</li>
+              </ul>
+              <button onClick={() => openWhatsApp("Hola BSTIV SOFTWARE, quiero cotizar una página web personalizada.")}>
+                Cotizar proyecto ↗
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <section className="process-section section-shell" id="proceso">
+          <SectionHeading
+            eyebrow="05 / HOW WE WORK"
+            title="De la idea al mundo digital."
+            description="Un proceso claro para construir soluciones con objetivos definidos desde el primer momento."
+          />
+
+          <div className="process-grid">
+            {processSteps.map(([number, title, description]) => (
+              <article className="process-card" key={number}>
+                <span>{number}</span>
+                <div className="process-line" />
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="before-section section-shell">
+          <div className="before-panel">
+            <div>
+              <span className="eyebrow">NO GUESSWORK. JUST CLARITY.</span>
+              <h2>Primero entendemos. Después construimos.</h2>
+              <p>
+                Cada proyecto comienza con una conversación. Definimos qué
+                necesitas, revisamos el alcance y presentamos una cotización
+                antes de iniciar el desarrollo.
+              </p>
+            </div>
+            <div className="before-checks">
+              <span><b>01</b> Entendemos tu necesidad</span>
+              <span><b>02</b> Definimos el alcance</span>
+              <span><b>03</b> Presentamos la cotización</span>
+              <span><b>04</b> Acordamos el inicio</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="contact-section section-shell" id="contacto">
+          <div className="contact-panel">
+            <div className="contact-orb" />
+            <span className="eyebrow">YOUR IDEA. OUR NEXT PROJECT.</span>
+            <h2>
+              El futuro digital
+              <br />
+              <span>comienza con una idea.</span>
+            </h2>
+            <p>
+              Cuéntanos qué tienes en mente. Estamos listos para explorar
+              contigo cómo llevarlo más allá.
+            </p>
+            <button
+              className="button-primary"
+              onClick={() =>
+                openWhatsApp(
+                  "Hola BSTIV SOFTWARE, quiero hablar sobre una solución digital para mi negocio."
+                )
+              }
+            >
+              Hablemos de tu proyecto <span>↗</span>
+            </button>
+            <div className="contact-bottom">
+              <span>BSTIV SOFTWARE</span>
+              <span>INNOVATION · TECHNOLOGY · DEVELOPMENT</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <a href="#inicio" className="brand footer-brand">
+          <img src="/bstiv-logo.jpeg" alt="" className="brand-logo" />
+          <span className="brand-name">
+            BSTIV<span>SOFTWARE</span>
+          </span>
+        </a>
+        <p>Construimos posibilidades digitales.</p>
+        <span>© 2026 BSTIV SOFTWARE. TODOS LOS DERECHOS RESERVADOS.</span>
+      </footer>
+
+      <button
+        className="floating-whatsapp"
+        onClick={() =>
+          openWhatsApp("Hola BSTIV SOFTWARE, quiero información sobre sus servicios.")
+        }
+        aria-label="Contactar con BSTIV SOFTWARE por WhatsApp"
+      >
+        <span>WA</span>
+        <i />
+      </button>
+    </div>
+  );
+}
+
+export default App;
+
+
+================================================================================
+ARCHIVO: src/App.css
+================================================================================
+
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+  font-family: "Manrope", system-ui, sans-serif;
+  color: #f4f7f8;
+  background: #07111c;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --bg: #07111c;
+  --panel: #0b1723;
+  --panel-light: #101e2b;
+  --green: #0fa78a;
+  --green-bright: #25d7b1;
+  --violet: #8d5cf6;
+  --text: #f4f7f8;
+  --muted: #8999a7;
+  --line: rgba(255, 255, 255, 0.09);
+  --mono: "DM Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--green-bright);
+  outline-offset: 4px;
+}
+
+.app {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+}
+
+.ambient {
+  position: absolute;
+  z-index: -1;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(100px);
+  opacity: 0.12;
+}
+
+.ambient-green {
+  top: 300px;
+  left: -350px;
+  background: var(--green);
+}
+
+.ambient-violet {
+  top: 850px;
+  right: -400px;
+  background: var(--violet);
+}
+
+/* NAVIGATION */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--line);
+  background: rgba(7, 17, 28, 0.88);
+  backdrop-filter: blur(14px);
+}
+
+.navbar-inner {
+  width: min(1280px, calc(100% - 64px));
+  min-height: 82px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+}
+
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.brand-name span {
+  color: var(--green-bright);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.nav-links a {
+  color: #a3b0bb;
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--green-bright);
+}
+
+.nav-cta {
+  padding: 12px 19px;
+  border: 1px solid rgba(15, 167, 138, 0.5);
+  border-radius: 3px;
+  color: var(--text);
+  background: rgba(15, 167, 138, 0.08);
+  font-size: 12px;
+  font-weight: 800;
+  transition: 0.25s ease;
+}
+
+.nav-cta span {
+  margin-left: 12px;
+  color: var(--green-bright);
+}
+
+.nav-cta:hover {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  min-height: 720px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.hero-grid-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 75px 75px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.hero-inner {
+  position: relative;
+  width: min(1280px, calc(100% - 64px));
+  margin: auto;
+  padding: 95px 0 115px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 30px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-kicker,
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green-bright);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green-bright);
+  box-shadow: 0 0 14px var(--green);
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+.hero h1 {
+  margin: 32px 0 25px;
+  font-size: clamp(66px, 8vw, 112px);
+  line-height: 0.88;
+  letter-spacing: -0.085em;
+  font-weight: 800;
+}
+
+.hero h1 span {
+  color: transparent;
+  background: linear-gradient(100deg, var(--green-bright), #8d5cf6 95%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.hero-description {
+  max-width: 520px;
+  margin: 0;
+  color: #9aa9b5;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.button-primary,
+.button-secondary {
+  min-height: 50px;
+  padding: 0 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  transition: 0.25s ease;
+}
+
+.button-primary {
+  border: 1px solid var(--green);
+  color: #03140f;
+  background: var(--green-bright);
+}
+
+.button-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 35px rgba(15, 167, 138, 0.2);
+  background: #57e8c8;
+}
+
+.button-secondary {
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: rgba(255,255,255,0.025);
+}
+
+.button-secondary:hover {
+  border-color: var(--violet);
+  color: #c8b3ff;
+}
+
+.button-primary span,
+.button-secondary span {
+  font-size: 16px;
+}
+
+.hero-footnote {
+  max-width: 420px;
+  margin-top: 72px;
+  padding-top: 17px;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  color: #647584;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+/* HERO ART */
+
+.hero-art {
+  min-height: 500px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green), var(--violet));
+  filter: blur(100px);
+  opacity: 0.24;
+  animation: glow 7s ease-in-out infinite alternate;
+}
+
+.wolf-frame {
+  position: relative;
+  z-index: 2;
+  width: min(390px, 75%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 35%, rgba(15,167,138,0.11), transparent 50%),
+    radial-gradient(circle at 70% 75%, rgba(141,92,246,0.13), transparent 45%),
+    rgba(8, 19, 30, 0.6);
+  box-shadow:
+    0 0 100px rgba(15,167,138,0.08),
+    inset 0 0 60px rgba(255,255,255,0.025);
+}
+
+.hero-wolf {
+  width: 67%;
+  height: 67%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 30px rgba(15,167,138,0.2));
+  animation: wolf-float 6s ease-in-out infinite;
+}
+
+.hero-orbit {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid rgba(141,92,246,0.2);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-one {
+  width: 440px;
+  height: 440px;
+  transform: rotate(-25deg) scaleY(0.42);
+}
+
+.orbit-two {
+  width: 500px;
+  height: 500px;
+  border-color: rgba(15,167,138,0.18);
+  transform: rotate(40deg) scaleY(0.42);
+}
+
+.orbit-three {
+  width: 540px;
+  height: 540px;
+  border-style: dashed;
+  border-color: rgba(255,255,255,0.08);
+  animation: orbit-spin 60s linear infinite;
+}
+
+.art-label {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  color: #738493;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+
+.art-label-top {
+  top: 45px;
+  left: 8%;
+  right: 4%;
+}
+
+.art-label-bottom {
+  bottom: 40px;
+  left: 10%;
+  align-items: center;
+}
+
+.art-line {
+  width: 45px;
+  height: 1px;
+  background: var(--green);
+}
+
+.floating-index {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #748493;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.13em;
+}
+
+.floating-index span {
+  color: var(--green-bright);
+  font-size: 20px;
+}
+
+.index-left {
+  left: 0;
+  top: 40%;
+}
+
+.index-right {
+  right: 0;
+  bottom: 30%;
+  text-align: right;
+}
+
+.hero-bottom {
+  position: absolute;
+  right: 32px;
+  bottom: 25px;
+  left: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #667786;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.15em;
+}
+
+.scroll-line {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--green), transparent);
+}
+
+/* SHARED SECTIONS */
+
+.section-shell {
+  width: min(1180px, calc(100% - 64px));
+  margin: auto;
+}
+
+.section-heading {
+  max-width: 700px;
+  margin-bottom: 55px;
+}
+
+.section-heading h2,
+.solutions-heading h2 {
+  margin: 18px 0;
+  font-size: clamp(38px, 5vw, 65px);
+  line-height: 1.04;
+  letter-spacing: -0.065em;
+}
+
+.section-heading p {
+  max-width: 580px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* MANIFESTO */
+
+.manifesto {
+  padding-top: 100px;
+  padding-bottom: 110px;
+  display: grid;
+  grid-template-columns: 0.35fr 1fr;
+  gap: 50px;
+  border-bottom: 1px solid var(--line);
+}
+
+.manifesto-index {
+  padding-top: 12px;
+  color: var(--green-bright);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+}
+
+.manifesto-content p {
+  max-width: 850px;
+  margin: 0;
+  font-size: clamp(30px, 4.2vw, 53px);
+  line-height: 1.25;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+}
+
+.manifesto-content p span {
+  color: #778997;
+}
+
+.manifesto-signature {
+  margin-top: 30px;
+  color: var(--green-bright);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+/* SERVICES */
+
+.services-section {
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.service-card {
+  min-height: 360px;
+  padding: 27px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(255,255,255,0.035), rgba(255,255,255,0.008));
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(15,167,138,0.4);
+  background: linear-gradient(145deg, rgba(15,167,138,0.08), rgba(141,92,246,0.035));
+}
+
+.card-topline {
+  display: flex;
+  justify-content: space-between;
+  color: #748493;
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+.card-arrow {
+  color: var(--green-bright);
+  font-size: 17px;
+}
+
+.card-code {
+  margin-top: 45px;
+  color: var(--violet);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+
+.service-card h3 {
+  margin: 13px 0;
+  font-size: 25px;
+  letter-spacing: -0.04em;
+}
+
+.service-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.service-card-bottom {
+  margin-top: auto;
+  padding-top: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 17px;
+}
+
+.service-card-bottom strong {
+  font-size: 14px;
+}
+
+.service-card-bottom button,
+.text-link {
+  padding: 0;
+  border: 0;
+  color: var(--green-bright);
+  background: transparent;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.service-card-bottom button span,
+.text-link {
+  transition: transform 0.2s ease;
+}
+
+.service-card-bottom button:hover,
+.text-link:hover {
+  color: #8ff3dc;
+}
+
+/* SOLUTIONS */
+
+.solutions-section {
+  padding: 100px max(32px, calc((100vw - 1180px) / 2));
+  width: 100%;
+  background:
+    radial-gradient(ellipse at 10% 50%, rgba(15,167,138,0.08), transparent 40%),
+    #091521;
+}
+
+.solutions-heading {
+  margin-bottom: 55px;
+}
+
+.solutions-heading h2 span {
+  color: var(--green-bright);
+}
+
+.solution-list {
+  border-top: 1px solid var(--line);
+}
+
+.solution-row {
+  min-height: 145px;
+  padding: 25px 10px;
+  display: grid;
+  grid-template-columns: 70px 1fr auto;
+  align-items: center;
+  gap: 30px;
+  border-bottom: 1px solid var(--line);
+  transition: padding 0.25s ease, background 0.25s ease;
+}
+
+.solution-row:hover {
+  padding-right: 22px;
+  padding-left: 22px;
+  background: rgba(255,255,255,0.018);
+}
+
+.solution-number {
+  color: var(--violet);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.solution-copy h3 {
+  margin: 0 0 9px;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+
+.solution-copy p {
+  max-width: 560px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.solution-row button {
+  border: 0;
+  color: var(--green-bright);
+  background: transparent;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* PORTFOLIO */
+
+.portfolio-section {
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.portfolio-card {
+  min-width: 0;
+}
+
+.portfolio-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1.42;
+  background: var(--panel);
+}
+
+.portfolio-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(3,10,16,0.6), transparent 45%);
+  pointer-events: none;
+}
+
+.portfolio-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2,0.7,0.2,1);
+}
+
+.portfolio-card:hover .portfolio-image img {
+  transform: scale(1.045);
+}
+
+.portfolio-view {
+  position: absolute;
+  z-index: 2;
+  right: 18px;
+  bottom: 18px;
+  padding: 12px 15px;
+  border: 1px solid rgba(255,255,255,0.4);
+  color: white;
+  background: rgba(7,17,28,0.7);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.portfolio-details {
+  margin-top: 23px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.portfolio-category,
+.portfolio-year {
+  color: var(--green-bright);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.portfolio-details h3 {
+  margin: 10px 0 0;
+  font-size: 27px;
+  letter-spacing: -0.04em;
+}
+
+.portfolio-year {
+  color: #718392;
+}
+
+.portfolio-card > p {
+  max-width: 500px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.portfolio-card .text-link {
+  margin-top: 10px;
+}
+
+/* PRICING */
+
+.pricing-section {
+  padding-top: 110px;
+  padding-bottom: 120px;
+  border-top: 1px solid var(--line);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.pricing-card {
+  min-height: 440px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.018);
+}
+
+.pricing-highlight {
+  border-color: rgba(15,167,138,0.55);
+  background:
+    radial-gradient(circle at 80% 0%, rgba(15,167,138,0.12), transparent 50%),
+    rgba(255,255,255,0.025);
+}
+
+.pricing-label {
+  color: var(--green-bright);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.pricing-card h3 {
+  margin: 28px 0 12px;
+  font-size: 23px;
+}
+
+.pricing-value {
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
+.pricing-card > p {
+  min-height: 55px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.pricing-card ul {
+  padding: 20px 0;
+  margin: 10px 0 25px;
+  display: grid;
+  gap: 13px;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  color: #a7b4bf;
+  font-size: 11px;
+}
+
+.pricing-card li::before {
+  content: "↗";
+  margin-right: 10px;
+  color: var(--green-bright);
+}
+
+.pricing-card button {
+  margin-top: auto;
+  padding: 14px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: transparent;
+  font-size: 10px;
+  font-weight: 800;
+  transition: 0.25s ease;
+}
+
+.pricing-card button:hover {
+  border-color: var(--green);
+  color: var(--green-bright);
+}
+
+/* PROCESS */
+
+.process-section {
+  padding-top: 100px;
+  padding-bottom: 120px;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.process-card {
+  padding-top: 20px;
+  border-top: 1px solid rgba(15,167,138,0.4);
+}
+
+.process-card > span {
+  color: var(--green-bright);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.process-line {
+  width: 35px;
+  height: 1px;
+  margin: 28px 0;
+  background: var(--violet);
+}
+
+.process-card h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.process-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+/* BEFORE */
+
+.before-section {
+  padding-top: 30px;
+  padding-bottom: 120px;
+}
+
+.before-panel {
+  padding: 55px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 70px;
+  border: 1px solid rgba(141,92,246,0.22);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(141,92,246,0.11), transparent 50%),
+    linear-gradient(130deg, rgba(15,167,138,0.055), rgba(255,255,255,0.015));
+}
+
+.before-panel h2 {
+  max-width: 500px;
+  margin: 20px 0;
+  font-size: clamp(33px, 4vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.06em;
+}
+
+.before-panel > div:first-child p {
+  max-width: 510px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.before-checks {
+  display: grid;
+  align-content: center;
+  gap: 20px;
+}
+
+.before-checks span {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  color: #c1cbd2;
+  font-size: 12px;
+}
+
+.before-checks b {
+  margin-right: 15px;
+  color: var(--green-bright);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+/* CONTACT */
+
+.contact-section {
+  padding-bottom: 120px;
+}
+
+.contact-panel {
+  position: relative;
+  min-height: 490px;
+  padding: 85px 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  border: 1px solid rgba(15,167,138,0.2);
+  background:
+    radial-gradient(ellipse at center, rgba(15,167,138,0.11), transparent 55%),
+    #0a1723;
+}
+
+.contact-orb {
+  position: absolute;
+  top: -180px;
+  left: 50%;
+  width: 400px;
+  height: 400px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1px solid rgba(141,92,246,0.14);
+  box-shadow: 0 0 100px rgba(15,167,138,0.07);
+  pointer-events: none;
+}
+
+.contact-panel > *:not(.contact-orb) {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-panel h2 {
+  margin: 22px 0 15px;
+  font-size: clamp(39px, 6vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.07em;
+}
+
+.contact-panel h2 span {
+  color: var(--green-bright);
+}
+
+.contact-panel > p {
+  max-width: 540px;
+  margin: 0 0 30px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.contact-bottom {
+  position: absolute !important;
+  right: 25px;
+  bottom: 20px;
+  left: 25px;
+  display: flex;
+  justify-content: space-between;
+  color: #657685;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+/* FOOTER */
+
+.footer {
+  width: min(1280px, calc(100% - 64px));
+  min-height: 120px;
+  margin: auto;
+  padding: 28px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-brand .brand-logo {
+  width: 38px;
+  height: 38px;
+}
+
+.footer-brand .brand-name {
+  font-size: 13px;
+}
+
+.footer p,
+.footer > span {
+  color: #71818e;
+  font-size: 10px;
+}
+
+.footer > span {
+  font-family: var(--mono);
+  letter-spacing: 0.08em;
+}
+
+/* WHATSAPP */
+
+.floating-whatsapp {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 120;
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  color: #03140f;
+  background: var(--green-bright);
+  box-shadow: 0 8px 30px rgba(15,167,138,0.2);
+  font-size: 11px;
+  font-weight: 900;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.floating-whatsapp:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(15,167,138,0.35);
+}
+
+.floating-whatsapp i {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: #8d5cf6;
+}
+
+/* MOTION */
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 12px var(--green); }
+  50% { opacity: 0.5; box-shadow: 0 0 3px var(--green); }
+}
+
+@keyframes glow {
+  from { opacity: 0.16; transform: scale(0.92); }
+  to { opacity: 0.28; transform: scale(1.08); }
+}
+
+@keyframes wolf-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .hero-inner {
+    grid-template-columns: 1fr 0.8fr;
+    gap: 5px;
+  }
+
+  .hero h1 {
+    font-size: clamp(58px, 8vw, 85px);
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+
+  .before-panel {
+    gap: 35px;
+    padding: 40px;
+  }
+}
+
+@media (max-width: 760px) {
+  .navbar-inner {
+    width: calc(100% - 36px);
+    min-height: 70px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-inner {
+    width: calc(100% - 40px);
+    padding: 80px 0 65px;
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: clamp(60px, 13vw, 90px);
+  }
+
+  .hero-description {
+    max-width: 580px;
+  }
+
+  .hero-footnote {
+    margin-top: 40px;
+  }
+
+  .hero-art {
+    min-height: 420px;
+    margin-top: 20px;
+  }
+
+  .wolf-frame {
+    width: min(320px, 70%);
+  }
+
+  .orbit-one { width: 360px; height: 360px; }
+  .orbit-two { width: 410px; height: 410px; }
+  .orbit-three { width: 440px; height: 440px; }
+
+  .hero-bottom {
+    display: none;
+  }
+
+  .section-shell {
+    width: calc(100% - 40px);
+  }
+
+  .manifesto {
+    padding-top: 75px;
+    padding-bottom: 75px;
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .service-grid,
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    min-height: 310px;
+  }
+
+  .solutions-section {
+    padding: 75px 20px;
+  }
+
+  .solution-row {
+    grid-template-columns: 35px 1fr;
+    gap: 15px;
+  }
+
+  .solution-row button {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 40px;
+  }
+
+  .before-panel {
+    padding: 32px 25px;
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .contact-panel {
+    min-height: 450px;
+    padding: 65px 20px 90px;
+  }
+
+  .contact-bottom {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer {
+    width: calc(100% - 40px);
+    padding: 30px 0 100px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 450px) {
+  .brand-logo {
+    width: 37px;
+    height: 37px;
+  }
+
+  .brand-name {
+    font-size: 13px;
+  }
+
+  .nav-cta {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+
+  .hero-kicker {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  .hero h1 {
+    font-size: 57px;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero-art {
+    min-height: 340px;
+  }
+
+  .art-label-top {
+    top: 15px;
+  }
+
+  .art-label-bottom {
+    bottom: 15px;
+  }
+
+  .floating-index {
+    font-size: 7px;
+  }
+
+  .orbit-one { width: 290px; height: 290px; }
+  .orbit-two { width: 330px; height: 330px; }
+  .orbit-three { width: 350px; height: 350px; }
+
+  .section-heading h2,
+  .solutions-heading h2 {
+    font-size: 39px;
+  }
+
+  .services-section,
+  .portfolio-section,
+  .pricing-section,
+  .process-section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-image {
+    aspect-ratio: 1.15;
+  }
+
+  .contact-panel h2 {
+    font-size: 40px;
+  }
+
+  .floating-whatsapp {
+    right: 16px;
+    bottom: 16px;
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

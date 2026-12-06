@@ -1,0 +1,515 @@
+﻿
+import "./App.css";
+import lumiereImage from "./assets/lumiere.png";
+import tejidosAnsadiImage from "./assets/tejidos-ansadi.png";
+
+const whatsappNumber = "573224413532";
+
+function openWhatsApp(message) {
+  const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+const services = [
+  {
+    number: "01",
+    code: "WEB DEVELOPMENT",
+    title: "PÃ¡ginas web",
+    description:
+      "Experiencias digitales modernas para presentar tu negocio, conectar con tus clientes y construir una presencia profesional.",
+    price: "Desde $149.900",
+    message: "Hola BSTIV SOFTWARE, quiero cotizar una pÃ¡gina web para mi negocio.",
+  },
+  {
+    number: "02",
+    code: "DIGITAL COMMERCE",
+    title: "CatÃ¡logos digitales",
+    description:
+      "Organizamos tus productos en una experiencia visual que facilita la consulta y el contacto directo con tus clientes.",
+    price: "Desde $79.900",
+    message: "Hola BSTIV SOFTWARE, quiero cotizar un catÃ¡logo digital.",
+  },
+  {
+    number: "03",
+    code: "BUSINESS TOOLS",
+    title: "Excel para negocios",
+    description:
+      "Herramientas para organizar inventarios, ventas, clientes, gastos y procesos cotidianos de tu negocio.",
+    price: "Desde $79.900",
+    message: "Hola BSTIV SOFTWARE, quiero una herramienta de Excel para mi negocio.",
+  },
+];
+
+const solutions = [
+  {
+    number: "01",
+    title: "Quiero mostrar mis productos",
+    description:
+      "Un catÃ¡logo digital organizado para que tus clientes conozcan tus productos y puedan contactarte.",
+    action: "Quiero un catÃ¡logo",
+    message: "Hola BSTIV SOFTWARE, quiero mostrar mis productos mediante un catÃ¡logo digital.",
+  },
+  {
+    number: "02",
+    title: "Quiero una pÃ¡gina profesional",
+    description:
+      "Una pÃ¡gina web para presentar tu negocio, comunicar lo que haces y generar confianza.",
+    action: "Quiero una pÃ¡gina",
+    message: "Hola BSTIV SOFTWARE, quiero una pÃ¡gina web profesional.",
+  },
+  {
+    number: "03",
+    title: "Quiero organizar mi negocio",
+    description:
+      "Herramientas digitales para controlar informaciÃ³n, inventario, ventas y procesos.",
+    action: "Quiero organizarlo",
+    message: "Hola BSTIV SOFTWARE, quiero organizar mejor mi negocio.",
+  },
+];
+
+const processSteps = [
+  ["01", "Conocemos", "Escuchamos tu idea y entendemos las necesidades de tu negocio."],
+  ["02", "Planeamos", "Definimos el alcance, las funcionalidades y la direcciÃ³n visual."],
+  ["03", "Desarrollamos", "Construimos la soluciÃ³n y compartimos los avances del proyecto."],
+  ["04", "Entregamos", "Ponemos tu proyecto en marcha y te acompaÃ±amos en su entrega."],
+];
+
+function SectionHeading({ eyebrow, title, description }) {
+  return (
+    <div className="section-heading">
+      <span className="eyebrow">{eyebrow}</span>
+      <h2>{title}</h2>
+      {description && <p>{description}</p>}
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div className="app" id="inicio">
+      <div className="ambient ambient-green" />
+      <div className="ambient ambient-violet" />
+
+      <header className="navbar">
+        <div className="navbar-inner">
+          <a href="#inicio" className="brand" aria-label="BSTIV SOFTWARE, inicio">
+            <img src="/bstiv-logo.jpeg" alt="" className="brand-logo" />
+            <span className="brand-name">
+              BSTIV<span>SOFTWARE</span>
+            </span>
+          </a>
+
+          <nav className="nav-links" aria-label="NavegaciÃ³n principal">
+            <a href="#servicios">Servicios</a>
+            <a href="#portafolio">Proyectos</a>
+            <a href="#proceso">Proceso</a>
+            <a href="#contacto">Contacto</a>
+          </nav>
+
+          <button
+            className="nav-cta"
+            onClick={() =>
+              openWhatsApp("Hola BSTIV SOFTWARE, quiero cotizar una soluciÃ³n digital.")
+            }
+          >
+            Hablemos <span>â†—</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="hero-grid-lines" />
+
+          <div className="hero-inner">
+            <div className="hero-copy">
+              <div className="hero-kicker">
+                <span className="status-dot" />
+                INNOVATION Â· TECHNOLOGY Â· DEVELOPMENT
+              </div>
+
+              <h1>
+                WE BUILD
+                <br />
+                THE DIGITAL
+                <br />
+                <span>FUTURE.</span>
+              </h1>
+
+              <p className="hero-description">
+                Transformamos ideas en soluciones digitales que llevan los
+                negocios mÃ¡s allÃ¡. DiseÃ±amos, desarrollamos y construimos
+                experiencias que generan nuevas posibilidades.
+              </p>
+
+              <div className="hero-actions">
+                <button
+                  className="button-primary"
+                  onClick={() =>
+                    openWhatsApp(
+                      "Hola BSTIV SOFTWARE, tengo una idea y quiero convertirla en una soluciÃ³n digital."
+                    )
+                  }
+                >
+                  Hablemos de tu proyecto <span>â†—</span>
+                </button>
+
+                <a href="#portafolio" className="button-secondary">
+                  Explorar proyectos <span>â†“</span>
+                </a>
+              </div>
+
+              <div className="hero-footnote">
+                <span>01 / 04</span>
+                <span>BEYOND DIGITAL</span>
+              </div>
+            </div>
+
+            <div className="hero-art" aria-label="Identidad visual de BSTIV SOFTWARE">
+              <div className="hero-orbit orbit-one" />
+              <div className="hero-orbit orbit-two" />
+              <div className="hero-orbit orbit-three" />
+
+              <div className="hero-glow" />
+
+              <div className="wolf-frame">
+                <img
+                  src="/bstiv-logo.jpeg"
+                  alt="SÃ­mbolo del lobo de BSTIV SOFTWARE"
+                  className="hero-wolf"
+                />
+              </div>
+
+              <div className="art-label art-label-top">
+                <span>BSTIV / CORE</span>
+                <span>01â€”2026</span>
+              </div>
+
+              <div className="art-label art-label-bottom">
+                <span className="art-line" />
+                <span>THE DIGITAL WOLF</span>
+              </div>
+
+              <div className="floating-index index-left">
+                <span>01</span>
+                DIGITAL
+              </div>
+
+              <div className="floating-index index-right">
+                <span>âˆž</span>
+                POSSIBILITIES
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-bottom">
+            <span>SCROLL TO DISCOVER</span>
+            <span className="scroll-line" />
+            <span>BOGOTÃ Â· COLOMBIA</span>
+          </div>
+        </section>
+
+        <section className="manifesto section-shell">
+          <div className="manifesto-index">[ OUR MINDSET ]</div>
+          <div className="manifesto-content">
+            <p>
+              La tecnologÃ­a no deberÃ­a ser una barrera.
+              <span>
+                {" "}DeberÃ­a ser el impulso que convierte una idea en algo extraordinario.
+              </span>
+            </p>
+            <div className="manifesto-signature">BSTIV SOFTWARE â€” BEYOND DIGITAL.</div>
+          </div>
+        </section>
+
+        <section className="section-shell services-section" id="servicios">
+          <SectionHeading
+            eyebrow="01 / WHAT WE DO"
+            title="TecnologÃ­a con propÃ³sito."
+            description="Creamos soluciones digitales pensadas para resolver necesidades reales y abrir nuevas oportunidades para los negocios."
+          />
+
+          <div className="service-grid">
+            {services.map((service) => (
+              <article className="service-card" key={service.number}>
+                <div className="card-topline">
+                  <span>{service.number} / 03</span>
+                  <span className="card-arrow">â†—</span>
+                </div>
+                <span className="card-code">{service.code}</span>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+                <div className="service-card-bottom">
+                  <strong>{service.price}</strong>
+                  <button onClick={() => openWhatsApp(service.message)}>
+                    Explorar servicio <span>â†—</span>
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="solutions-section section-shell">
+          <div className="solutions-heading">
+            <span className="eyebrow">02 / YOUR NEXT MOVE</span>
+            <h2>
+              Â¿QuÃ© quieres
+              <br />
+              <span>hacer posible?</span>
+            </h2>
+          </div>
+
+          <div className="solution-list">
+            {solutions.map((solution) => (
+              <article className="solution-row" key={solution.number}>
+                <span className="solution-number">{solution.number}</span>
+                <div className="solution-copy">
+                  <h3>{solution.title}</h3>
+                  <p>{solution.description}</p>
+                </div>
+                <button onClick={() => openWhatsApp(solution.message)}>
+                  {solution.action} <span>â†—</span>
+                </button>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="portfolio-section section-shell" id="portafolio">
+          <SectionHeading
+            eyebrow="03 / SELECTED WORK"
+            title="Ideas que toman forma."
+            description="Una muestra de proyectos que hemos construido para explorar distintas experiencias y necesidades digitales."
+          />
+
+          <div className="portfolio-grid">
+            <article className="portfolio-card">
+              <a
+                className="portfolio-image lumiere-image"
+                href="https://lumiere-joyeria.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visitar proyecto LUMIÃˆRE"
+              >
+                <img src={lumiereImage} alt="Vista previa del proyecto LUMIÃˆRE" />
+                <span className="portfolio-view">VER PROYECTO â†—</span>
+              </a>
+              <div className="portfolio-details">
+                <div>
+                  <span className="portfolio-category">E-COMMERCE / WEB DESIGN</span>
+                  <h3>LUMIÃˆRE</h3>
+                </div>
+                <span className="portfolio-year">2026</span>
+              </div>
+              <p>
+                Demo de una tienda web de joyerÃ­a con diseÃ±o elegante,
+                navegaciÃ³n por categorÃ­as y carrito.
+              </p>
+              <button
+                className="text-link"
+                onClick={() =>
+                  openWhatsApp(
+                    "Hola BSTIV SOFTWARE, vi el proyecto LUMIÃˆRE y quiero algo similar para mi negocio."
+                  )
+                }
+              >
+                Quiero un proyecto similar â†—
+              </button>
+            </article>
+
+            <article className="portfolio-card">
+              <a
+                className="portfolio-image tejidos-image"
+                href="https://tejidos-ansadi.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visitar proyecto Tejidos Ansadi"
+              >
+                <img
+                  src={tejidosAnsadiImage}
+                  alt="Vista previa del proyecto Tejidos Ansadi"
+                />
+                <span className="portfolio-view">VER PROYECTO â†—</span>
+              </a>
+              <div className="portfolio-details">
+                <div>
+                  <span className="portfolio-category">CORPORATE / WEB DESIGN</span>
+                  <h3>Tejidos Ansadi</h3>
+                </div>
+                <span className="portfolio-year">2026</span>
+              </div>
+              <p>
+                Sitio empresarial para presentar productos, opciones de
+                personalizaciÃ³n y solicitudes de cotizaciÃ³n.
+              </p>
+              <button
+                className="text-link"
+                onClick={() =>
+                  openWhatsApp(
+                    "Hola BSTIV SOFTWARE, vi el proyecto de Tejidos Ansadi y quiero algo similar para mi negocio."
+                  )
+                }
+              >
+                Quiero un proyecto similar â†—
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <section className="pricing-section section-shell" id="precios">
+          <SectionHeading
+            eyebrow="04 / START YOUR PROJECT"
+            title="El siguiente paso comienza aquÃ­."
+            description="Opciones iniciales para dar vida a tu proyecto. Cada soluciÃ³n puede ajustarse a las necesidades de tu negocio."
+          />
+
+          <div className="pricing-grid">
+            <article className="pricing-card">
+              <span className="pricing-label">01 / ESSENTIAL</span>
+              <h3>CatÃ¡logo digital</h3>
+              <div className="pricing-value">$79.900</div>
+              <p>Una forma organizada de mostrar tus productos y conectar con tus clientes.</p>
+              <ul>
+                <li>DiseÃ±o adaptable</li>
+                <li>Productos organizados</li>
+                <li>BotÃ³n de WhatsApp</li>
+                <li>Enlace para compartir</li>
+              </ul>
+              <button onClick={() => openWhatsApp("Hola BSTIV SOFTWARE, quiero cotizar el catÃ¡logo digital de $79.900.")}>
+                Elegir soluciÃ³n â†—
+              </button>
+            </article>
+
+            <article className="pricing-card pricing-highlight">
+              <span className="pricing-label">02 / PROFESSIONAL Â· MÃS SOLICITADO</span>
+              <h3>PÃ¡gina web</h3>
+              <div className="pricing-value">$149.900</div>
+              <p>Una presencia digital profesional para presentar tu negocio.</p>
+              <ul>
+                <li>DiseÃ±o profesional</li>
+                <li>Adaptable a celular</li>
+                <li>SecciÃ³n de servicios</li>
+                <li>BotÃ³n de WhatsApp</li>
+                <li>PublicaciÃ³n online</li>
+              </ul>
+              <button onClick={() => openWhatsApp("Hola BSTIV SOFTWARE, quiero cotizar la pÃ¡gina web de $149.900.")}>
+                Elegir soluciÃ³n â†—
+              </button>
+            </article>
+
+            <article className="pricing-card">
+              <span className="pricing-label">03 / CUSTOM</span>
+              <h3>Web personalizada</h3>
+              <div className="pricing-value">Desde $249.900</div>
+              <p>Una experiencia adaptada a los objetivos y caracterÃ­sticas de tu proyecto.</p>
+              <ul>
+                <li>DiseÃ±o personalizado</li>
+                <li>Secciones especiales</li>
+                <li>Integraciones</li>
+                <li>Contacto por WhatsApp</li>
+                <li>PublicaciÃ³n online</li>
+              </ul>
+              <button onClick={() => openWhatsApp("Hola BSTIV SOFTWARE, quiero cotizar una pÃ¡gina web personalizada.")}>
+                Cotizar proyecto â†—
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <section className="process-section section-shell" id="proceso">
+          <SectionHeading
+            eyebrow="05 / HOW WE WORK"
+            title="De la idea al mundo digital."
+            description="Un proceso claro para construir soluciones con objetivos definidos desde el primer momento."
+          />
+
+          <div className="process-grid">
+            {processSteps.map(([number, title, description]) => (
+              <article className="process-card" key={number}>
+                <span>{number}</span>
+                <div className="process-line" />
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="before-section section-shell">
+          <div className="before-panel">
+            <div>
+              <span className="eyebrow">NO GUESSWORK. JUST CLARITY.</span>
+              <h2>Primero entendemos. DespuÃ©s construimos.</h2>
+              <p>
+                Cada proyecto comienza con una conversaciÃ³n. Definimos quÃ©
+                necesitas, revisamos el alcance y presentamos una cotizaciÃ³n
+                antes de iniciar el desarrollo.
+              </p>
+            </div>
+            <div className="before-checks">
+              <span><b>01</b> Entendemos tu necesidad</span>
+              <span><b>02</b> Definimos el alcance</span>
+              <span><b>03</b> Presentamos la cotizaciÃ³n</span>
+              <span><b>04</b> Acordamos el inicio</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="contact-section section-shell" id="contacto">
+          <div className="contact-panel">
+            <div className="contact-orb" />
+            <span className="eyebrow">YOUR IDEA. OUR NEXT PROJECT.</span>
+            <h2>
+              El futuro digital
+              <br />
+              <span>comienza con una idea.</span>
+            </h2>
+            <p>
+              CuÃ©ntanos quÃ© tienes en mente. Estamos listos para explorar
+              contigo cÃ³mo llevarlo mÃ¡s allÃ¡.
+            </p>
+            <button
+              className="button-primary"
+              onClick={() =>
+                openWhatsApp(
+                  "Hola BSTIV SOFTWARE, quiero hablar sobre una soluciÃ³n digital para mi negocio."
+                )
+              }
+            >
+              Hablemos de tu proyecto <span>â†—</span>
+            </button>
+            <div className="contact-bottom">
+              <span>BSTIV SOFTWARE</span>
+              <span>INNOVATION Â· TECHNOLOGY Â· DEVELOPMENT</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <a href="#inicio" className="brand footer-brand">
+          <img src="/bstiv-logo.jpeg" alt="" className="brand-logo" />
+          <span className="brand-name">
+            BSTIV<span>SOFTWARE</span>
+          </span>
+        </a>
+        <p>Construimos posibilidades digitales.</p>
+        <span>Â© 2026 BSTIV SOFTWARE. TODOS LOS DERECHOS RESERVADOS.</span>
+      </footer>
+
+      <button
+        className="floating-whatsapp"
+        onClick={() =>
+          openWhatsApp("Hola BSTIV SOFTWARE, quiero informaciÃ³n sobre sus servicios.")
+        }
+        aria-label="Contactar con BSTIV SOFTWARE por WhatsApp"
+      >
+        <span>WA</span>
+        <i />
+      </button>
+    </div>
+  );
+}
+
+export default App;
